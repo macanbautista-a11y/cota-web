@@ -7,4 +7,4 @@
 - `wrangler.jsonc`: configuración lista por si se pasa a Cloudflare.
 
 Cada cambio guardado en la rama `main` se publica solo.
-No borrar la etiqueta `google-site-verification` de `index.html`.
+No borrar la etiqueta `google-site-verification` de `index.html` ni el archivo `sitio/google145772753d67a90a.html`: son de Google Search Console.
