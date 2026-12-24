@@ -439,6 +439,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .nums div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
 .nums b{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em}
+.nph{margin:-26px -26px 8px;aspect-ratio:4/3;overflow:hidden;border-radius:20px 20px 0 0}.nph img{width:100%;height:100%;object-fit:cover;display:block}.nums div{overflow:hidden}
 .nums span{color:var(--soft);font-size:16px}.nums small{color:var(--soft);font-size:12.5px;opacity:.8;margin-top:auto}
 .rg.rg3{grid-template-columns:minmax(0,.62fr) minmax(0,.62fr) minmax(0,1fr);height:auto;align-items:start}.rg3 .tall{aspect-ratio:9/14}.rg3 .stack{display:grid;gap:14px}.rg3 .wide{aspect-ratio:2/1}.rg3 .stack figure:not(.wide){aspect-ratio:1170/962}.rg3 img{animation:none}
 @media(max-width:860px){.nums{grid-template-columns:1fr}.rg.rg3{grid-template-columns:1fr}.rg3 .tall{aspect-ratio:4/5}}
@@ -511,7 +512,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <h1>Mostrá cómo crece tu proyecto.</h1>
     <p class="lead">Redes para desarrolladoras y constructoras de Neuquén y el Alto Valle. Vos me pasás las fotos de la obra, yo armo cada publicación con tu marca y nada sale sin tu ok.</p>
     <div class="cta">
-      <a class="btn" href="#contacto">Hablemos de tu obra</a>
+      <a class="btn" data-goatcounter-click="boton-hablemos" href="#contacto">Hablemos de tu obra</a>
       <a class="btn line" href="#antes-despues">Ver el antes y después</a>
     </div>
   </div>
@@ -527,9 +528,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <p class="eyebrow">Por qué ahora</p>
     <h2>Neuquén está construyendo como nunca. Que tu obra se vea.</h2>
     <div class="nums">
-      <div class="rv"><b>21.000</b><span>personas llegaron a Neuquén en 2025. Muchas eligen desde el celular, sin pisar la obra.</span><small>Gobierno de Neuquén, vía El Economista (25/8/2026)</small></div>
-      <div class="rv"><b>200</b><span>pedidos para edificios nuevos en Neuquén capital, y unos 70 en obra.</span><small>NoticiasNQN (29/8/2026)</small></div>
-      <div class="rv"><b>¿Se va a terminar?</b><span>Es lo primero que se pregunta el que compra en pozo. Mostrar el avance con fecha lo responde antes de la consulta.</span></div>
+      <div class="rv"><figure class="nph"><img src="img/dato-edificio-terminado.jpg" alt="Edificio terminado contra el cielo" loading="lazy"></figure><b>21.000</b><span>personas llegaron a Neuquén en 2025. Muchas eligen desde el celular, sin pisar la obra.</span><small>Gobierno de Neuquén, vía El Economista (25/8/2026)</small></div>
+      <div class="rv"><figure class="nph"><img src="img/dato-andamios.jpg" alt="Edificio en obra con andamios, en blanco y negro" loading="lazy"></figure><b>200</b><span>pedidos para edificios nuevos en Neuquén capital, y unos 70 en obra.</span><small>NoticiasNQN (29/8/2026)</small></div>
+      <div class="rv"><figure class="nph"><img src="img/dato-movimiento-suelo.jpg" alt="Movimiento de suelo visto desde arriba" loading="lazy"></figure><b>¿Se va a terminar?</b><span>Es lo primero que se pregunta el que compra en pozo. Mostrar el avance con fecha lo responde antes de la consulta.</span></div>
     </div>
     <div class="rg rg3">
       <figure class="rv tall"><img src="img/gruas-atardecer.jpg" alt="Grúas y edificios en obra al atardecer" loading="lazy"></figure>
@@ -579,7 +580,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <p class="lead">Soy de Realicó, La Pampa, y hace tres años trabajo en desarrollo de negocios con empresas: sé lo que cuesta conseguir un cliente. Te atiendo yo, de principio a fin.</p>
       <p class="role">Bautista Macán<span>Fundador de Cota · Desarrollo de negocios B2B</span></p>
       <a class="btn line li" href="https://www.linkedin.com/in/bautista-macan-macaudier-b0aaba188"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>Ver mi LinkedIn</a>
-      <a class="btn line li" href="https://www.instagram.com/cota.altovalle/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver Cota en Instagram</a>
+      <a class="btn line li" data-goatcounter-click="ver-instagram" href="https://www.instagram.com/cota.altovalle/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver Cota en Instagram</a>
     </div>
   </div>
 </section>
@@ -650,11 +651,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <p>Contame de tu proyecto en una charla corta. Con un par de fotos de tu obra te armo una publicación de ejemplo para que veas cómo quedaría. Escribime COTA por Instagram o mandame un mail.</p>
     <p class="mailbig" id="mailtxt">macanbautista@gmail.com</p>
     <div class="cta">
-      <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=macanbautista@gmail.com&amp;su=Quiero%20ver%20un%20ejemplo" target="_blank" rel="noopener">Escribime por Gmail</a>
-      <a class="btn line" href="https://ig.me/m/cota.altovalle" target="_blank" rel="noopener">Escribime COTA por Instagram</a>
-      <button type="button" class="btn line" id="copymail">Copiar el mail</button>
+      <a class="btn" data-goatcounter-click="contacto-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=macanbautista@gmail.com&amp;su=Quiero%20ver%20un%20ejemplo" target="_blank" rel="noopener">Escribime por Gmail</a>
+      <a class="btn line" data-goatcounter-click="contacto-instagram" href="https://ig.me/m/cota.altovalle" target="_blank" rel="noopener">Escribime COTA por Instagram</a>
+      <button type="button" class="btn line" id="copymail" data-goatcounter-click="copiar-mail">Copiar el mail</button>
     </div>
-    <p class="mail">¿Usás otro correo? Copiá la dirección o <a href="mailto:macanbautista@gmail.com?subject=Quiero%20ver%20un%20ejemplo">abrí tu app de mail</a>.</p>
+    <p class="mail">¿Usás otro correo? Copiá la dirección o <a data-goatcounter-click="contacto-mail" href="mailto:macanbautista@gmail.com?subject=Quiero%20ver%20un%20ejemplo">abrí tu app de mail</a>.</p>
   </div>
 </section>
 
@@ -704,5 +705,9 @@ if(b)b.addEventListener("click",async()=>{
 });
 }
 </script>
+<!-- Contador simple de aperturas (hits.sh, sin cookies ni cuenta). El número se ve en https://hits.sh/macanbautista-a11y.github.io/cota-web/ -->
+<img src="https://hits.sh/macanbautista-a11y.github.io/cota-web.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px" aria-hidden="true">
+<!-- Contador de visitas (GoatCounter, sin cookies). Cuenta recién cuando se abre la cuenta con el código "cota". -->
+<script data-goatcounter="https://cota.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
