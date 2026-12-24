@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cotarg.netlify.app/sitemap.xml
+Sitemap: https://macanbautista-a11y.github.io/cota-web/sitemap.xml
