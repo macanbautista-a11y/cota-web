@@ -1,0 +1,9 @@
+{
+  // Le dice a Cloudflare que publique la carpeta "sitio" tal como está.
+  "name": "cota-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./sitio",
+    "not_found_handling": "404-page"
+  }
+}
