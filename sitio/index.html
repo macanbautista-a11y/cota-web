@@ -483,14 +483,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .rbrand{right:14px;background:#121416;color:#fff;letter-spacing:.18em}
 .rcap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 20px;background:linear-gradient(transparent,rgba(10,12,14,.78));color:#fff;display:flex;flex-direction:column;gap:4px}
 .rcap small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.rcap strong{font:600 24px/1.1 "Inter Tight",Inter,sans-serif}
-.nph img,.rg3 figure img,.cph img,.sph img{transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
-.in .nph img,.rg3 figure.in img,.cph.in img,.in .sph img{transform:none}
+.nph img,.cph img,.sph img{animation:kb 20s ease-in-out infinite alternate}
+.nums div:nth-child(2) .nph img,.svc div:nth-child(2) .sph img{animation-duration:16s;animation-delay:-6s}
+.nums div:nth-child(3) .nph img,.svc div:nth-child(3) .sph img{animation-duration:24s;animation-delay:-11s}
+.svc div:nth-child(4) .sph img{animation-duration:18s;animation-delay:-3s}
+.rg3 figure img{transform:scale(1.18) translateY(var(--py,0px));will-change:transform}
 .nums b{font-variant-numeric:tabular-nums}
 .strip h2{max-width:15em}
 .mq{overflow:hidden;margin-top:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mqt{display:flex;gap:14px;width:max-content;animation:mq 55s linear infinite}
+.mqt{display:flex;gap:14px;width:max-content;animation:mq 45s linear infinite}
+.mq+.mq{margin-top:14px}.mqt.rev{animation-direction:reverse;animation-duration:60s}
 .mq:hover .mqt{animation-play-state:paused}
-.mqt img{height:clamp(240px,30vw,360px);width:auto;border-radius:18px;flex:none}
+.mqi{margin:0;height:clamp(240px,30vw,360px);border-radius:18px;overflow:hidden;flex:none;position:relative}
+.rev .mqi{height:clamp(200px,24vw,300px)}
+.mqi img{height:100%;width:auto;display:block;animation:kb 14s ease-in-out infinite alternate}
+.mqi:nth-child(odd) img{animation-duration:19s;animation-delay:-7s}
+.mqv{aspect-ratio:9/16}.mqv video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
 .fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:20;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#121416;color:#fff;text-decoration:none;font-weight:600;font-size:15.5px;box-shadow:0 14px 34px -10px rgba(18,20,22,.5);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .4s}
 .fab::before{content:"";width:8px;height:8px;border-radius:50%;background:#b25430;box-shadow:0 0 0 0 rgba(178,84,48,.6);animation:pulsec 2.4s infinite}
@@ -498,7 +506,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .fab.on{opacity:1;transform:none;pointer-events:auto}
 .fab:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(18,20,22,.5)}
-@media(prefers-reduced-motion:reduce){.reel{animation:none}.nph img,.rg3 figure img,.cph img,.sph img{transform:none;transition:none}.mqt{animation:none}.mq{overflow-x:auto}.fab,.fab::before{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.reel{animation:none}.nph img,.cph img,.sph img,.mqi img{animation:none}.rg3 figure img{transform:scale(1.18)}.mqt{animation:none}.mq{overflow-x:auto}.fab,.fab::before{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -609,7 +617,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 
 <section class="band strip" aria-label="Fotos de obra" style="padding-top:0">
   <div class="wrap"><p class="eyebrow">En obra</p><h2>Ladrillo, hierro y hormigón. Tu obra tiene mucho para contar.</h2></div>
-  <div class="mq"><div class="mqt"><img src="img/obra-01.jpg" alt="Hierros de una columna vistos desde abajo" loading="lazy"><img src="img/obra-02.jpg" alt="Muros de ladrillo con puntales de madera" loading="lazy"><img src="img/obra-03.jpg" alt="Edificio en obra junto al agua" loading="lazy"><img src="img/obra-04.jpg" alt="Columnas de hormigón con puntales" loading="lazy"><img src="img/obra-05.jpg" alt="Obrero con casco y arnés trabajando" loading="lazy"><img src="img/obra-06.jpg" alt="Edificio con árboles al atardecer" loading="lazy"><img src="img/obra-01.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-02.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-03.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-04.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-05.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-06.jpg" alt="" loading="lazy" aria-hidden="true"></div></div>
+  <div class="mq"><div class="mqt"><figure class="mqi mqv"><video class="autov" src="img/obra-pared.mp4" poster="img/obra-pared-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="rtag">Video de obra</span></figure><figure class="mqi"><img src="img/obra-01.jpg" alt="Hierros de una columna vistos desde abajo" loading="lazy"></figure><figure class="mqi"><img src="img/obra-02.jpg" alt="Muros de ladrillo con puntales de madera" loading="lazy"></figure><figure class="mqi"><img src="img/obra-03.jpg" alt="Edificio en obra junto al agua" loading="lazy"></figure><figure class="mqi"><img src="img/obra-04.jpg" alt="Columnas de hormigón con puntales" loading="lazy"></figure><figure class="mqi"><img src="img/obra-05.jpg" alt="Obrero con casco y arnés trabajando" loading="lazy"></figure><figure class="mqi"><img src="img/obra-06.jpg" alt="Edificio con árboles al atardecer" loading="lazy"></figure><figure class="mqi mqv" aria-hidden="true"><video class="autov" src="img/obra-pared.mp4" poster="img/obra-pared-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="rtag">Video de obra</span></figure><figure class="mqi"><img src="img/obra-01.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-02.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-03.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-04.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-05.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-06.jpg" alt="" loading="lazy" aria-hidden="true"></figure></div></div>
+  <div class="mq"><div class="mqt rev"><figure class="mqi"><img src="img/obra-b15.jpg" alt="Armadura de hierro de una columna" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b16.jpg" alt="Hormigón cayendo sobre la armadura de una losa" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b09.jpg" alt="Escalera de hormigón encofrada" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b14.jpg" alt="Ladrillos y mezcla de cerca" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b01.jpg" alt="Obreros colocando placas de yeso" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b06.jpg" alt="Ambiente en obra gris con una ventana grande" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b07.jpg" alt="Vano de ventana abierto en una pared" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b03.jpg" alt="Colocación de porcellanato" loading="lazy"></figure><figure class="mqi"><img src="img/obra-b15.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-b16.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-b09.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-b14.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-b01.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-b06.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-b07.jpg" alt="" loading="lazy" aria-hidden="true"></figure><figure class="mqi"><img src="img/obra-b03.jpg" alt="" loading="lazy" aria-hidden="true"></figure></div></div>
 </section>
 
 <section class="band" id="bautista" style="padding-top:0">
@@ -756,6 +765,9 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 document.querySelectorAll(".nums b").forEach(b=>{const n=parseInt(b.textContent.replace(/\./g,""),10);if(n>0){b.dataset.n=n;b.textContent=still?fmt(n):"0";cio.observe(b)}});
 const v=document.getElementById("reelv");
 if(v){if(still){v.removeAttribute("autoplay");v.pause()}else{const vo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}));vo.observe(v)}}
+document.querySelectorAll("video.autov").forEach(x=>{if(still){x.removeAttribute("autoplay");x.pause();return}new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?x.play().catch(()=>{}):x.pause()})).observe(x)});
+const par=[...document.querySelectorAll(".rg3 figure")];
+if(!still&&par.length){let tk=false;const run=()=>{tk=false;const vh=innerHeight;par.forEach(f=>{const r=f.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)*-0.09;f.firstElementChild.style.setProperty("--py",Math.max(-48,Math.min(48,c)).toFixed(1)+"px")})};addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});run()}
 const fab=document.getElementById("fab"),hero=document.getElementById("inicio"),con=document.getElementById("contacto");
 if(fab&&hero&&con){let h=true,c=false;const up=()=>fab.classList.toggle("on",!h&&!c);
 new IntersectionObserver(es=>{h=es[0].isIntersecting;up()}).observe(hero);
