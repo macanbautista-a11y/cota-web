@@ -752,7 +752,7 @@ if(b)b.addEventListener("click",async()=>{
 {
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmt=n=>n.toLocaleString("es-AR");
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,to=+b.dataset.n;if(still){b.textContent=fmt(to);return}const t0=performance.now(),d=1600;const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=fmt(v);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,to=+b.dataset.n;if(still){b.textContent=fmt(to);return}let t0=null;const d=1600;const step=t=>{if(t0===null)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/d)),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=fmt(v);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
 document.querySelectorAll(".nums b").forEach(b=>{const n=parseInt(b.textContent.replace(/\./g,""),10);if(n>0){b.dataset.n=n;b.textContent=still?fmt(n):"0";cio.observe(b)}});
 const v=document.getElementById("reelv");
 if(v){if(still){v.removeAttribute("autoplay");v.pause()}else{const vo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}));vo.observe(v)}}
