@@ -471,6 +471,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .goals .ggrid div:nth-child(2) .gi{animation-delay:-1.3s}.goals .ggrid div:nth-child(3) .gi{animation-delay:-2.6s}
 .goals .ggrid p{color:var(--soft);margin-top:8px}
 @media(max-width:860px){.goals .ggrid{grid-template-columns:minmax(0,1fr)}}
+
+/* más onda */
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,72px);align-items:end}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.reel{max-width:280px}}
+.reel{position:relative;margin:0;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#121416;border:6px solid #121416;box-shadow:0 40px 80px -30px rgba(18,20,22,.55);transform:rotate(-1.5deg);animation:reelin 1.3s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes reelin{from{opacity:0;transform:translateY(40px) rotate(3deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.rtag,.rbrand{position:absolute;top:14px;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.06em;padding:7px 11px;border-radius:999px}
+.rtag{left:14px;background:rgba(255,255,255,.92);color:#121416}
+.rbrand{right:14px;background:#121416;color:#fff;letter-spacing:.18em}
+.rcap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 20px;background:linear-gradient(transparent,rgba(10,12,14,.78));color:#fff;display:flex;flex-direction:column;gap:4px}
+.rcap small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.rcap strong{font:600 24px/1.1 "Inter Tight",Inter,sans-serif}
+.nph img,.rg3 figure img,.cph img,.sph img{transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.in .nph img,.rg3 figure.in img,.cph.in img,.in .sph img{transform:none}
+.nums b{font-variant-numeric:tabular-nums}
+.strip h2{max-width:15em}
+.mq{overflow:hidden;margin-top:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mqt{display:flex;gap:14px;width:max-content;animation:mq 55s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+.mqt img{height:clamp(240px,30vw,360px);width:auto;border-radius:18px;flex:none}
+@keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
+.fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:20;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#121416;color:#fff;text-decoration:none;font-weight:600;font-size:15.5px;box-shadow:0 14px 34px -10px rgba(18,20,22,.5);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .4s}
+.fab::before{content:"";width:8px;height:8px;border-radius:50%;background:#b25430;box-shadow:0 0 0 0 rgba(178,84,48,.6);animation:pulsec 2.4s infinite}
+@keyframes pulsec{0%{box-shadow:0 0 0 0 rgba(178,84,48,.55)}70%{box-shadow:0 0 0 10px rgba(178,84,48,0)}100%{box-shadow:0 0 0 0 rgba(178,84,48,0)}}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(18,20,22,.5)}
+@media(prefers-reduced-motion:reduce){.reel{animation:none}.nph img,.rg3 figure img,.cph img,.sph img{transform:none;transition:none}.mqt{animation:none}.mq{overflow-x:auto}.fab,.fab::before{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -508,7 +536,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       </div>
     </div>
   </nav>
-  <div class="wrap copy">
+  <div class="wrap copy hgrid">
+   <div class="htxt">
     <a class="by" href="#bautista"><img src="img/bautista-cara.jpg" alt=""><span><b>Bautista Macán</b>Fundador de Cota</span></a>
     <h1>Mostrá cómo crece tu proyecto.</h1>
     <p class="lead">Redes para desarrolladoras y constructoras de Neuquén y el Alto Valle. Vos me pasás las fotos de la obra, yo armo cada publicación con tu marca y nada sale sin tu ok.</p>
@@ -516,6 +545,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <a class="btn" data-goatcounter-click="boton-hablemos" href="#contacto">Hablemos de tu obra</a>
       <a class="btn line" href="#antes-despues">Ver el antes y después</a>
     </div>
+   </div>
+   <figure class="reel" aria-label="Ejemplo de reel con video de obra">
+    <video id="reelv" src="img/obra-muros.mp4" poster="img/obra-muros-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+    <span class="rtag">Ejemplo de reel</span>
+    <span class="rbrand">TU MARCA</span>
+    <div class="rcap"><small>Avance de obra</small><strong>Muros en marcha.</strong></div>
+   </figure>
   </div>
 </header>
 
@@ -571,6 +607,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   </div>
 </section>
 
+<section class="band strip" aria-label="Fotos de obra" style="padding-top:0">
+  <div class="wrap"><p class="eyebrow">En obra</p><h2>Ladrillo, hierro y hormigón. Tu obra tiene mucho para contar.</h2></div>
+  <div class="mq"><div class="mqt"><img src="img/obra-01.jpg" alt="Hierros de una columna vistos desde abajo" loading="lazy"><img src="img/obra-02.jpg" alt="Muros de ladrillo con puntales de madera" loading="lazy"><img src="img/obra-03.jpg" alt="Edificio en obra junto al agua" loading="lazy"><img src="img/obra-04.jpg" alt="Columnas de hormigón con puntales" loading="lazy"><img src="img/obra-05.jpg" alt="Obrero con casco y arnés trabajando" loading="lazy"><img src="img/obra-06.jpg" alt="Edificio con árboles al atardecer" loading="lazy"><img src="img/obra-01.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-02.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-03.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-04.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-05.jpg" alt="" loading="lazy" aria-hidden="true"><img src="img/obra-06.jpg" alt="" loading="lazy" aria-hidden="true"></div></div>
+</section>
+
 <section class="band" id="bautista" style="padding-top:0">
   <div class="wrap founder">
     <div class="photo rv"><img loading="lazy" src="img/bautista.jpg" alt="Bautista Macán, fundador de Cota"><span class="tag">Realicó, La Pampa · hoy en la Patagonia</span></div>
@@ -589,7 +630,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <section class="band" id="como">
   <div class="wrap">
     <p class="eyebrow">Cómo trabajamos</p>
-    <h2>4 pasos, sin vueltas.</h2>
+    <h2>4 pasos y tu obra ya está en redes.</h2>
     <div class="como2">
     <figure class="rv cph"><img src="img/planos-manos.jpg" alt="Manos dibujando sobre planos, en blanco y negro" loading="lazy"></figure>
     <div class="steps4">
@@ -649,16 +690,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap">
     <svg class="bigmk" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 6h24L17 24z" fill="#b25430"/><path d="M2 30h30" stroke="currentColor" stroke-width="2"/></svg>
     <h2>¿Hablamos de tu obra?</h2>
-    <p>Contame de tu proyecto en una charla corta. Con un par de fotos de tu obra te armo una publicación de ejemplo para que veas cómo quedaría. Escribime COTA por Instagram o mandame un mail.</p>
+    <p>Contame de tu proyecto en una charla corta. Con un par de fotos de tu obra te armo una publicación de ejemplo para que veas cómo quedaría. Escribinos por Instagram o por mail y arrancamos.</p>
     <p class="mailbig" id="mailtxt">macanbautista@gmail.com</p>
     <div class="cta">
-      <a class="btn" data-goatcounter-click="contacto-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=macanbautista@gmail.com&amp;su=Quiero%20ver%20un%20ejemplo" target="_blank" rel="noopener">Escribime por Gmail</a>
-      <a class="btn line" data-goatcounter-click="contacto-instagram" href="https://ig.me/m/cotaarg" target="_blank" rel="noopener">Escribime COTA por Instagram</a>
+      <a class="btn" data-goatcounter-click="contacto-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=macanbautista@gmail.com&amp;su=Quiero%20ver%20un%20ejemplo" target="_blank" rel="noopener">Escribinos por Gmail</a>
+      <a class="btn line" data-goatcounter-click="contacto-instagram" href="https://ig.me/m/cotaarg" target="_blank" rel="noopener">Escribinos por Instagram</a>
       <button type="button" class="btn line" id="copymail" data-goatcounter-click="copiar-mail">Copiar el mail</button>
     </div>
     <p class="mail">¿Usás otro correo? Copiá la dirección o <a data-goatcounter-click="contacto-mail" href="mailto:macanbautista@gmail.com?subject=Quiero%20ver%20un%20ejemplo">abrí tu app de mail</a>.</p>
   </div>
 </section>
+
+<a class="fab" id="fab" href="#contacto" data-goatcounter-click="boton-flotante">Hablemos de tu obra</a>
 
 <footer>
   <div class="wrap"><span class="flogo"><svg class="mk" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 6h24L17 24z" fill="currentColor"/><path d="M2 30h30" stroke="currentColor" stroke-width="2.6"/></svg>COTA</span><span>Redes para desarrolladoras y constructoras de Neuquén y el Alto Valle</span><span>Fotos propias y algunas ilustrativas · <a href="https://www.linkedin.com/in/bautista-macan-macaudier-b0aaba188">Bautista Macán en LinkedIn</a> · <a href="https://www.instagram.com/cotaarg/">@cotaarg</a></span></div>
@@ -704,6 +747,19 @@ if(b)b.addEventListener("click",async()=>{
   b.textContent=ok?"Mail copiado":"Mantené apretado el mail para copiarlo";
   setTimeout(()=>{b.textContent="Copiar el mail"},2500);
 });
+}
+
+{
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt=n=>n.toLocaleString("es-AR");
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,to=+b.dataset.n;if(still){b.textContent=fmt(to);return}const t0=performance.now(),d=1600;const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=fmt(v);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll(".nums b").forEach(b=>{const n=parseInt(b.textContent.replace(/\./g,""),10);if(n>0){b.dataset.n=n;b.textContent=still?fmt(n):"0";cio.observe(b)}});
+const v=document.getElementById("reelv");
+if(v){if(still){v.removeAttribute("autoplay");v.pause()}else{const vo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}));vo.observe(v)}}
+const fab=document.getElementById("fab"),hero=document.getElementById("inicio"),con=document.getElementById("contacto");
+if(fab&&hero&&con){let h=true,c=false;const up=()=>fab.classList.toggle("on",!h&&!c);
+new IntersectionObserver(es=>{h=es[0].isIntersecting;up()}).observe(hero);
+new IntersectionObserver(es=>{c=es[0].isIntersecting;up()}).observe(con);}
 }
 </script>
 <!-- Contador simple de aperturas (hits.sh, sin cookies ni cuenta). El número se ve en https://hits.sh/macanbautista-a11y.github.io/cota-web/ -->
